@@ -3,9 +3,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>My AI Company</title>
-<meta http-equiv="refresh" content="0; url=https://ontario-manufacture-thereof-refine.trycloudflare.com/">
-<script>location.replace("https://ontario-manufacture-thereof-refine.trycloudflare.com/");</script>
 <style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;color:#222}</style>
-</head><body><p>Opening My AI Company… <a href="https://ontario-manufacture-thereof-refine.trycloudflare.com/">Tap here if it doesn't open.</a></p>
+</head><body><p>Opening My AI Company… <a id="go" href="https://ontario-manufacture-thereof-refine.trycloudflare.com/">Tap here if it doesn't open.</a></p>
+<script>
+// This page can be cached by phones/GitHub for ~10 minutes, so first ask GitHub for the
+// current address (current.txt, never cached here); fall back to the address baked in below.
+(function () {
+  var fallback = "https://ontario-manufacture-thereof-refine.trycloudflare.com/", done = false;
+  function go(u) { if (done) return; done = true; document.getElementById("go").href = u; location.replace(u); }
+  setTimeout(function () { go(fallback); }, 4000);
+  fetch("https://api.github.com/repos/ATLAS-AIOFFICE/atlas-aioffice.github.io/contents/current.txt?ref=main&t=" + Date.now(),
+        { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
+    .then(function (r) { return r.ok ? r.text() : ""; })
+    .then(function (t) {
+      t = (t || "").trim();
+      go(/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(t) ? t : fallback);
+    })
+    .catch(function () { go(fallback); });
+})();
+</script>
 <!-- updated automatically by update_link.py -->
 </body></html>
